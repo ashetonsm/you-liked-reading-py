@@ -3,14 +3,16 @@
 # Sample Python code for youtube.videos.list
 # See instructions for running these code samples locally:
 # https://developers.google.com/explorer-help/code-samples#python
-
+from flask import (
+    Blueprint, flash, g, redirect, render_template, request, url_for
+)
 import os
-
+from pathlib import Path
 import google_auth_oauthlib.flow
 import googleapiclient.discovery
 import googleapiclient.errors
 from google_auth_oauthlib.flow import InstalledAppFlow
-from testVideoList import testVideos
+from .testVideoList import testVideos
 from isodate import parse_duration
 import datetime as dt
 
@@ -23,7 +25,8 @@ def main():
 
     api_service_name = "youtube"
     api_version = "v3"
-    client_secrets_file = "YouLikedReading_Credentials.json"
+    p = Path(__file__).with_name('YouLikedReading_Credentials.json')
+    client_secrets_file = p
     import datetime
     # Get credentials and create an API client
     flow = InstalledAppFlow.from_client_secrets_file(
@@ -54,7 +57,8 @@ def main():
 
     readingQuote = '"...the average silent reading rate for adults in English is 238 words per minute (wpm) for non-fiction and 260 wpm for fiction." - (Brysbaert 2019)'
     print(readingQuote)
-    print(f'This averages out to about 249 words per minute.')
+    readingAverage = 'This averages out to about 249 words per minute.'
+    print(readingAverage)
     wordTotal = 249 * watchMinutes
 
     # I want to format the time to be more easily readable as days, hours, and minutes.
@@ -64,7 +68,13 @@ def main():
     # print('watch minutes: ', hms.minutes)
     # print('watch seconds: ', hms.seconds)
 
-    print(f'So, you could have read {wordTotal} words in {watchMinutes} minutes.')
+    readingPossibility = f'So, you could have read {wordTotal} words in {watchMinutes} minutes.'
+    # print(readingPossibility)
+
+    returnData = [readingQuote, readingAverage, readingPossibility]
+    print(returnData)
+
+    return returnData
 
 if __name__ == "__main__":
     main()
