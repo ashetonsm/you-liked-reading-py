@@ -1,11 +1,3 @@
-# -*- coding: utf-8 -*-
-
-# Sample Python code for youtube.videos.list
-# See instructions for running these code samples locally:
-# https://developers.google.com/explorer-help/code-samples#python
-from flask import (
-    Blueprint, flash, g, redirect, render_template, request, url_for
-)
 import os
 from pathlib import Path
 import google_auth_oauthlib.flow
@@ -55,10 +47,6 @@ def main():
     watchMinutes = (watchTime/60)
     print('Total watch time in minutes: ', watchMinutes)
 
-    readingQuote = '"...the average silent reading rate for adults in English is 238 words per minute (wpm) for non-fiction and 260 wpm for fiction." - (Brysbaert 2019)'
-    print(readingQuote)
-    readingAverage = 'This averages out to about 249 words per minute.'
-    print(readingAverage)
     wordTotal = 249 * watchMinutes
 
     # I want to format the time to be more easily readable as days, hours, and minutes.
@@ -71,7 +59,7 @@ def main():
     readingPossibility = f'So, you could have read {wordTotal} words in {watchMinutes} minutes.'
     # print(readingPossibility)
 
-    returnData = [readingQuote, readingAverage, readingPossibility]
+    returnData = [readingPossibility]
     print(returnData)
 
     return returnData
