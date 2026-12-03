@@ -1,0 +1,38 @@
+<!doctype html>
+<title>{% block title %}
+  You Liked Reading... - Convert Watch Time to Reading Length
+  {% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<nav>
+  <h1><a href="/">You Liked Reading...</a></h1>
+  <ul>
+    <li><a href="/">Home</a></li>
+  </ul>
+</nav>
+<section class="content">
+  <header>
+    {% block header %}
+    <div class="post header">
+      <h2>...now, you like watching YouTube.</h2>
+    </div>
+    <div class="post body">
+      <h2>How much could you have read?</h2>
+      <p>
+        "...the average silent reading rate for adults in English
+        is 238 words per minute (wpm) for non-fiction and 260 wpm for fiction."
+        - (Brysbaert 2019)
+      </p>
+      <p>
+        This averages out to about 249 words per minute.
+      </p>
+    <div>
+  {% endblock %}
+  </header>
+
+    {% for s in result %}
+    <div class="flash">{{ s }}</div>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+
+</section>
