@@ -57,12 +57,8 @@ def main():
     # print('watch seconds: ', hms.seconds)
 
     readingPossibility = f'So, you could have read {wordTotal} words in {watchMinutes} minutes.'
-    # print(readingPossibility)
 
-    returnData = [readingPossibility]
-    print(returnData)
-
-    return returnData
+    return readingPossibility
 
 if __name__ == "__main__":
     main()
