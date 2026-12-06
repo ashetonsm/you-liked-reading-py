@@ -3,7 +3,13 @@
 <section class="content">
   {% block content %}
   <h1>Your Wasted Time:</h1>
-  {{ result }}
+
+  <div class="post">
+    <h2>Compare to:</h2>
+
+
+  <p>You could have read {{ '%0.2f'|format(result[0]) }} words in {{ '%0.2f'|format(result[1]) }} minutes.</p>
+  <p>That's {{ '%0.2f'|format((result[0] / books[0].Word_Count) * 100) }}% of {{books[0].Title}}.</p>
   <form method="POST" action="{{ url_for('home.handle_post') }}">
     <button type="submit">Calculate again</button>
   </form>
