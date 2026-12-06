@@ -1,0 +1,20 @@
+[
+    {
+        "Title": "Infinite Jest",
+        "Author": "David Foster Wallace",
+        "Publication_Date": "February 1, 1996",
+        "ISBN": "978-0-316-92004-9",
+        "Pages": 1079,
+        "Characters": 3204159,
+        "Word_Count": 577608
+    },
+        {
+        "Title": "The Little Prince (English)",
+        "Author": "Antoine de Saint-Exupéry",
+        "Publication_Date": "April 1, 1943",
+        "ISBN": "978-0-156-01219-5",
+        "Pages": 96,
+        "Characters": 96515,
+        "Word_Count": 17487
+    }
+]
