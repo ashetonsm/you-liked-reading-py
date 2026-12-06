@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 import google_auth_oauthlib.flow
 import googleapiclient.discovery
+from googleapiclient.discovery import build
 import googleapiclient.errors
 from google_auth_oauthlib.flow import InstalledAppFlow
 from .testVideoList import testVideos
@@ -10,7 +11,7 @@ import datetime as dt
 
 scopes = ["https://www.googleapis.com/auth/youtube.readonly"]
 
-def main():
+def get_authenticated_service():
     # Disable OAuthlib's HTTPS verification when running locally.
     # *DO NOT* leave this option enabled in production.
     os.environ["OAUTHLIB_INSECURE_TRANSPORT"] = "1"
@@ -27,6 +28,9 @@ def main():
     credentials = flow.run_local_server()
     youtube = googleapiclient.discovery.build(
         api_service_name, api_version, credentials=credentials)
+    return youtube
+
+def calculate_liked_videos(youtube):
 
     request = youtube.videos().list(
         part="id,snippet,contentDetails",
@@ -56,9 +60,8 @@ def main():
     # print('watch minutes: ', hms.minutes)
     # print('watch seconds: ', hms.seconds)
 
-    readingPossibility = f'So, you could have read {wordTotal} words in {watchMinutes} minutes.'
 
-    return readingPossibility
+    return [wordTotal, watchMinutes]
 
 if __name__ == "__main__":
     main()
