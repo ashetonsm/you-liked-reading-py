@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Results{% endblock %}
-
+{% block script %}
 <script>
   window.onload = function () {
     var bookSelection = document.getElementById('bookSelector')
@@ -31,6 +31,7 @@
     }
   }
 </script>
+{% endblock %}
 
 <section class="content">
   {% block content %}

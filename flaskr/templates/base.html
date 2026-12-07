@@ -6,33 +6,34 @@
   </title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   {% endblock %}
+  {% block script %}
+  <script>
+    window.onload = function () {
+      var bookSelection = document.getElementById('bookSelector')
 
-<script>
-  window.onload = function () {
-    var bookSelection = document.getElementById('bookSelector')
+      var selectedBookTitle = document.getElementById('selectedBookTitle')
+      var selectedBookAuthor = document.getElementById('selectedBookAuthor')
+      var selectedBookWC = document.getElementById('selectedBookWC')
+      var selectedBookImage = document.getElementById('selectedBookImage')
 
-    var selectedBookTitle = document.getElementById('selectedBookTitle')
-    var selectedBookAuthor = document.getElementById('selectedBookAuthor')
-    var selectedBookWC = document.getElementById('selectedBookWC')
-    var selectedBookImage = document.getElementById('selectedBookImage')
-
-    bookSelection.addEventListener("change", changeText);
-  }
-
-  function changeText(el) {
-    if (bookSelector[el.selectedIndex] !== undefined) {
-      var singleQuotedString = bookSelector[el.selectedIndex].value
-      var doubleQuotedString = singleQuotedString.replace(/'/g, '"')
-      var stringToJSON = JSON.parse(doubleQuotedString)
-
-      selectedBookTitle.innerText = stringToJSON.Title;
-      selectedBookAuthor.innerText = stringToJSON.Author;
-      selectedBookWC.innerText = stringToJSON.Word_Count;
-      selectedBookImage.src = stringToJSON.Image;
-      selectedBookImage.alt = stringToJSON.Title;
+      bookSelection.addEventListener("change", changeText);
     }
-  }
-</script>
+
+    function changeText(el) {
+      if (bookSelector[el.selectedIndex] !== undefined) {
+        var singleQuotedString = bookSelector[el.selectedIndex].value
+        var doubleQuotedString = singleQuotedString.replace(/'/g, '"')
+        var stringToJSON = JSON.parse(doubleQuotedString)
+
+        selectedBookTitle.innerText = stringToJSON.Title;
+        selectedBookAuthor.innerText = stringToJSON.Author;
+        selectedBookWC.innerText = stringToJSON.Word_Count;
+        selectedBookImage.src = stringToJSON.Image;
+        selectedBookImage.alt = stringToJSON.Title;
+      }
+    }
+  </script>
+  {% endblock %}
 </head>
 <nav>
   {% block navigation %}
@@ -48,23 +49,23 @@
   <section class="content">
     <header>
       {% block header %}
-        <div class="post header">
-          <h2>...now, you like watching YouTube.</h2>
-        </div>
-        <div class="post body">
-          <h2>How much could you have read?</h2>
-          <p>
-            "...the average silent reading rate for adults in English
-            is 238 words per minute (wpm) for non-fiction and 260 wpm for fiction."
-            - (Brysbaert 2019)
-          </p>
-          <p>
-            This averages out to about 249 words per minute.
-          </p>
+      <div class="post header">
+        <h2>...now, you like watching YouTube.</h2>
+      </div>
+      <div class="post body">
+        <h2>How much could you have read?</h2>
+        <p>
+          "...the average silent reading rate for adults in English
+          is 238 words per minute (wpm) for non-fiction and 260 wpm for fiction."
+          - (Brysbaert 2019)
+        </p>
+        <p>
+          This averages out to about 249 words per minute.
+        </p>
         <div>
-      {% endblock %}
+          {% endblock %}
     </header>
-    
+
     <div class="flash">
       <div class="content">
         <div class="post">
@@ -77,7 +78,8 @@
           </select>
         </div>
         <div class="post">
-          <img id="selectedBookImage" src="{{ url_for('static', filename='images/Infinite_Jest_Cover.jpg') }}" alt='{{books[0].Title}}'>
+          <img id="selectedBookImage" src="{{ url_for('static', filename='images/Infinite_Jest_Cover.jpg') }}"
+            alt='{{books[0].Title}}'>
           <h2>Title: <span id="selectedBookTitle">{{books[0].Title}}</span></h2>
           <h2>Author: <span id="selectedBookAuthor">{{books[0].Author}}</span></h2>
           <h2>Word Count: <span id="selectedBookWC">{{books[0].Word_Count}}</span></h2>
