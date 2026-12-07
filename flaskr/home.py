@@ -11,6 +11,7 @@ bookData = []
 p = Path(__file__).with_name('books.json')
 with open(p, "r") as file:
     bookData = json.load(file)
+    bookData = bookData.get("Data")
 listLen = len(bookData)
 
 @bp.route('/', methods=['POST'])
