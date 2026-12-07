@@ -1,5 +1,37 @@
 {% extends "base.html" %}
 {% block title %}Results{% endblock %}
+
+<script>
+  window.onload = function () {
+    var bookSelection = document.getElementById('bookSelector')
+    var percentagePotential = document.getElementById('percentagePotential')
+    var bookPotential = document.getElementById('bookPotential')
+
+    var selectedBookTitle = document.getElementById('selectedBookTitle')
+    var selectedBookAuthor = document.getElementById('selectedBookAuthor')
+    var selectedBookWC = document.getElementById('selectedBookWC')
+
+    bookSelection.addEventListener("change", changeText);
+  }
+
+  function changeText(el) {
+    if (bookSelector[el.selectedIndex] !== undefined) {
+      var singleQuotedString = bookSelector[el.selectedIndex].value
+      var doubleQuotedString = singleQuotedString.replace(/'/g, '"')
+      var stringToJSON = JSON.parse(doubleQuotedString)
+
+      selectedBookTitle.innerText = stringToJSON.Title;
+      selectedBookAuthor.innerText = stringToJSON.Author;
+      selectedBookWC.innerText = stringToJSON.Word_Count;
+
+      // Same as the selected book title
+      bookPotential.innerText = stringToJSON.Title;
+      // Calculated
+      percentagePotential.innerText = (('{{result[0]}}' / parseInt(stringToJSON.Word_Count)) * 100).toFixed(2);
+    }
+  }
+</script>
+
 <section class="content">
   {% block content %}
   <h1>Your Wasted Time:</h1>
@@ -8,14 +40,20 @@
     <h2>Compare to:</h2>
 
 
-  <p>You could have read {{ '%0.2f'|format(result[0]) }} words in {{ '%0.2f'|format(result[1]) }} minutes.</p>
-  <p>That's {{ '%0.2f'|format((result[0] / books[0].Word_Count) * 100) }}% of {{books[0].Title}}.</p>
-  <form method="POST" action="{{ url_for('home.handle_post') }}">
-    <button type="submit">Calculate again</button>
-  </form>
-  <form method="GET" action="{{ url_for('home.handle_get') }}">
-    <button type="submit">Home</button>
-  </form>
-  {% endblock %}
+    <p>You could have read
+      <span id="wordPotential">{{ '%0.2f'|format(result[0]) }}</span> words in
+      <span id="minutePotential">{{ '%0.2f'|format(result[1]) }}</span> minutes.
+    </p>
+    <p>
+      That's <span id="percentagePotential">{{ '%0.2f'|format((result[0] / books[0].Word_Count) * 100) }}</span>% of
+      <span id="bookPotential">{{books[0].Title}}</span>.
+    </p>
+    <form method="POST" action="{{ url_for('home.handle_post') }}">
+      <button type="submit">Calculate again</button>
+    </form>
+    <form method="GET" action="{{ url_for('home.handle_get') }}">
+      <button type="submit">Home</button>
+    </form>
+    {% endblock %}
 
 </section>
