@@ -23,6 +23,8 @@
       selectedBookTitle.innerText = stringToJSON.Title;
       selectedBookAuthor.innerText = stringToJSON.Author;
       selectedBookWC.innerText = stringToJSON.Word_Count;
+      selectedBookImage.src = stringToJSON.Image;
+      selectedBookImage.alt = stringToJSON.Title;
 
       // Same as the selected book title
       bookPotential.innerText = stringToJSON.Title;
@@ -32,29 +34,28 @@
   }
 </script>
 {% endblock %}
+{% block content %}
+<div class="p-2">
+  <h2>You could have read...</h2>
+  <h3 class="fg-secondary">
+    <span id="wordPotential">{{ '%0.2f'|format(result[0]) }}</span>
+    words in <span id="minutePotential">{{ '%0.2f'|format(result[1]) }}</span> minutes.
+  </h3>
 
-<section class="content">
-  {% block content %}
-  <h1>Your Wasted Time:</h1>
+  <h3 class="fg-secondary">
+    That's <span id="percentagePotential">{{ '%0.2f'|format((result[0] / books[0].Word_Count) * 100) }}</span>% of
+    <span id="bookPotential">{{books[0].Title}}</span>.
+  </h3>
+</div>
+{% endblock %}
 
-  <div class="post">
-    <h2>Compare to:</h2>
-
-
-    <p>You could have read
-      <span id="wordPotential">{{ '%0.2f'|format(result[0]) }}</span> words in
-      <span id="minutePotential">{{ '%0.2f'|format(result[1]) }}</span> minutes.
-    </p>
-    <p>
-      That's <span id="percentagePotential">{{ '%0.2f'|format((result[0] / books[0].Word_Count) * 100) }}</span>% of
-      <span id="bookPotential">{{books[0].Title}}</span>.
-    </p>
-    <form method="POST" action="{{ url_for('home.handle_post') }}">
-      <button type="submit">Calculate again</button>
-    </form>
-    <form method="GET" action="{{ url_for('home.handle_get') }}">
-      <button type="submit">Home</button>
-    </form>
-    {% endblock %}
-
-</section>
+{% block login %}
+<div class="text-center p-2">
+  <form method="POST" action="{{ url_for('home.handle_post') }}">
+    <button type="submit" class="btn-solid theme-primary m-2">Calculate Again</button>
+  </form>
+  <form method="GET" action="{{ url_for('home.handle_get') }}">
+    <button type="submit" class="btn-solid theme-primary m-2">Home</button>
+  </form>
+</div>
+{% endblock %}
