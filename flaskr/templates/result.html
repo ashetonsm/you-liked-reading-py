@@ -35,7 +35,7 @@
 </script>
 {% endblock %}
 {% block content %}
-<div class="text-center">
+<div class="p-2">
   <h2>You could have read...</h2>
   <h3 class="fg-secondary">
     <span id="wordPotential">{{ '%0.2f'|format(result[0]) }}</span>
@@ -50,10 +50,12 @@
 {% endblock %}
 
 {% block login %}
-<form method="POST" action="{{ url_for('home.handle_post') }}">
-  <button type="submit" class="btn-solid theme-primary me-3">Calculate Again</button>
-</form>
-<form method="GET" action="{{ url_for('home.handle_get') }}">
-  <button type="submit" class="btn-solid theme-primary me-3">Home</button>
-</form>
+<div class="text-center p-2">
+  <form method="POST" action="{{ url_for('home.handle_post') }}">
+    <button type="submit" class="btn-solid theme-primary m-2">Calculate Again</button>
+  </form>
+  <form method="GET" action="{{ url_for('home.handle_get') }}">
+    <button type="submit" class="btn-solid theme-primary m-2">Home</button>
+  </form>
+</div>
 {% endblock %}

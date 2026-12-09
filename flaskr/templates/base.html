@@ -73,11 +73,52 @@
 
   <body>
     <section class="content">
-      {% block information %}
       <h2 class="fg-secondary">Now, you like watching YouTube...</h2>
       <hr class="mt-5 mb-4">
 
-      <div class="lg:col-8 px-0">
+      <div class="d-flex justify-content-center">
+        <div class="p-2 w-50 h-min">
+          {% block selection %}
+          <label for="bookSelector" class="form-label">Compare Reading Material:</label>
+          <select name="book" class="form-control w-50 h-min" id="bookSelector" onchange="changeText(this);">
+            <option value='{{books[0]}}' selected disabled hidden>Choose a book:</option>
+            {% for i in range(0, listLen) %}
+            <option value='{{books[i]}}'>'{{books[i].Title}}'</option>
+            {% endfor %}
+          </select>
+          {% endblock %}
+
+          {% block content %}
+          <h2 class="p-2">How much could you have read...</h2>
+          <h3 class="fg-secondary p-2">...during your last 5 liked videos?</h3>
+          {% endblock %}
+
+          {% block login %}
+          <form method="POST" action="{{ url_for('home.handle_post') }}">
+            <button type="submit" class="btn-solid theme-primary m-2">Log in with your YouTube account</button>
+          </form>
+          {% endblock %}
+        </div>
+
+
+        {% block cards %}
+        <div class="p-2">
+          <section class="card w-12">
+            <img id="selectedBookImage" src="{{ url_for('static', filename='images/Infinite_Jest_Cover.jpg') }}"
+              class="card-img img-fluid min-dvw-12 min-dvh-18" alt='{{books[0].Title}}'>
+            <div class="card-body">
+              <h4 class="card-title" id="selectedBookTitle">{{books[0].Title}}</h4>
+              <p class="card-subtitle fg-3">By <span id="selectedBookAuthor">{{books[0].Author}}</span></p>
+              <p class="card-subtitle fg-3"><span id="selectedBookWC">{{books[0].Word_Count}}</span> Words</p>
+            </div>
+          </section>
+          {% endblock %}
+        </div>
+      </div>
+
+      {% block information %}
+      <div class="row">
+
         <blockquote class="blockquote">
           <p class="fs-xl">
             "...the average silent reading rate for adults in English
@@ -91,42 +132,18 @@
       </div>
       {% endblock %}
 
-      {% block content %}
-      <h3 class="fg-secondary text-center">How much could you have read over the span of your last 5 liked YouTube
-        videos?</h3>
-      {% endblock %}
-      
-      {% block login %}
-      <form method="POST" action="{{ url_for('home.handle_post') }}">
-        <button type="submit" class="btn-solid theme-primary me-3">Log in with your YouTube account</button>
-      </form>
+      {% block footer %}
+      <hr class="mt-5 mb-4">
+      <footer class="d-flex justify-content-between md:align-items-center pb-3 mb-5 border-bottom">
+
+        <h1 class="h4">Made by Asheton S. M.</h1>
+        <h1 class="h4"><a href="https://github.com/ashetonsm/you-liked-reading-py">Github</a></h1>
+      </footer>
       {% endblock %}
 
-
-      {% block selection %}
-      <h2>Compare Reading Material:</h2>
-      <select name="book" id="bookSelector" onchange="changeText(this);">
-        <option value='{{books[0]}}' selected disabled hidden>Choose a book:</option>
-        {% for i in range(0, listLen) %}
-        <option value='{{books[i]}}'>'{{books[i].Title}}'</option>
-        {% endfor %}
-      </select>
-      {% endblock %}
-
-      {% block cards %}
-      <section class="card" style="max-width: 12em">
-        <img id="selectedBookImage" src="{{ url_for('static', filename='images/Infinite_Jest_Cover.jpg') }}"
-          class="card-img img-fluid" alt='{{books[0].Title}}'>
-        <div class="card-body">
-          <h4 class="card-title" id="selectedBookTitle">{{books[0].Title}}</h4>
-          <p class="card-subtitle fg-3">By <span id="selectedBookAuthor">{{books[0].Author}}</span></p>
-          <p class="card-subtitle fg-3"><span id="selectedBookWC">{{books[0].Word_Count}}</span> Words</p>
-          <a href="#" class="btn-solid theme-primary">Go somewhere</a>
-        </div>
-      </section>
-      {% endblock %}
-    </section>
-  </body>
+</div>
+</section>
+</body>
 </div>
 
 
