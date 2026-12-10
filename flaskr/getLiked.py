@@ -8,6 +8,7 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 from .testVideoList import testVideos
 from isodate import parse_duration
 import datetime as dt
+import flask
 
 scopes = ["https://www.googleapis.com/auth/youtube.readonly"]
 
@@ -18,20 +19,13 @@ def get_authenticated_service():
 
     api_service_name = "youtube"
     api_version = "v3"
-    p = Path(__file__).with_name('YouLikedReading_Credentials.json')
-    client_secrets_file = p
-    import datetime
-    # Get credentials and create an API client
-    flow = InstalledAppFlow.from_client_secrets_file(
-        client_secrets_file,
-        scopes)
-    credentials = flow.run_local_server()
+    print("flask.session in getLiked:", flask.session)
+    credentials = flask.session['credentials']
     youtube = googleapiclient.discovery.build(
         api_service_name, api_version, credentials=credentials)
     return youtube
 
 def calculate_liked_videos(youtube):
-
     request = youtube.videos().list(
         part="id,snippet,contentDetails",
         myRating="like"

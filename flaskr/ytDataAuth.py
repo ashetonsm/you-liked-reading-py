@@ -14,6 +14,10 @@ def get_authorization_url_state():
     flow = google_auth_oauthlib.flow.Flow.from_client_secrets_file(client_secrets_file,
         scopes=scopes)
 
+    # This is actually the callback url, which needs to run to create and store the session data.
+    # Right now, nothing is being stored, so flask.session['credentials'] doesn't exist,
+    # only ['scope']
+    # flow.redirect_uri = flask.url_for('home.oauth2callback', _external=True)
     flow.redirect_uri = 'https://localhost:5000/'
 
     # Generate URL for request to Google's OAuth 2.0 server.
@@ -40,7 +44,8 @@ def fetch_access_token():
         client_secrets_file,
         scopes=scopes,
         state=state)
-    flow.redirect_uri = flask.url_for('oauth2callback', _external=True)
+    # flow.redirect_uri = flask.url_for('home.oauth2callback', _external=True)
+    flow.redirect_uri = 'https://localhost:5000/'
 
     authorization_response = flask.request.url
     flow.fetch_token(authorization_response=authorization_response)
