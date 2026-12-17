@@ -19,8 +19,17 @@ def get_authenticated_service():
 
     api_service_name = "youtube"
     api_version = "v3"
-    print("flask.session in getLiked:", flask.session)
-    credentials = flask.session['credentials']
+    print("flask.session in getLiked:", flask.session.get('credentials'))
+    credentials = flask.session.get('credentials')
+    
+     	
+    # build(serviceName, version, http=None, discoveryServiceUrl=DISCOVERY_URI, 
+    #       developerKey=None, model=None, requestBuilder=HttpRequest, credentials=None, 
+    #       cache_discovery=True, cache=None, client_options=None, adc_cert_path=None, 
+    #       adc_key_path=None, num_retries=1)
+    # Construct a Resource for interacting with an API.
+    # credentials: oauth2client.Credentials or google.auth.credentials.Credentials, 
+    # credentials to be used for authentication. 
     youtube = googleapiclient.discovery.build(
         api_service_name, api_version, credentials=credentials)
     return youtube
