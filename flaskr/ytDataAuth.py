@@ -3,7 +3,7 @@ from pathlib import Path
 import google_auth_oauthlib.flow
 import flask
 from flask import (
-    redirect
+    redirect, session
 )
 
 scopes = ['https://www.googleapis.com/auth/youtube.readonly']
@@ -18,7 +18,8 @@ def get_authorization_url_state():
     # Right now, nothing is being stored, so flask.session['credentials'] doesn't exist,
     # only ['scope']
     # flow.redirect_uri = flask.url_for('home.oauth2callback', _external=True)
-    flow.redirect_uri = 'https://localhost:5000/'
+    # flow.redirect_uri = flask.url_for('https://localhost:5000/callback/', _external=True)
+    flow.redirect_uri = 'https://localhost:5000/callback/'
 
     # Generate URL for request to Google's OAuth 2.0 server.
     # Use kwargs to set optional request parameters.
@@ -35,17 +36,19 @@ def get_authorization_url_state():
         prompt='consent')
     # Store the state so the callback can verify the auth server response.
     flask.session['state'] = state
-    return redirect(authorization_url)
+    print("flask.session from get_authorization_url_state", flask.session)
+    return redirect(authorization_url), state
 
 def fetch_access_token():
-    print("flask.session", flask.session)
+    print("flask.session from fetch_access_token", flask.session)
     state = flask.session['state']
     flow = google_auth_oauthlib.flow.Flow.from_client_secrets_file(
         client_secrets_file,
         scopes=scopes,
         state=state)
     # flow.redirect_uri = flask.url_for('home.oauth2callback', _external=True)
-    flow.redirect_uri = 'https://localhost:5000/'
+    # flow.redirect_uri = flask.url_for('https://localhost:5000/callback/', _external=True)
+    flow.redirect_uri = 'https://localhost:5000/callback/'
 
     authorization_response = flask.request.url
     flow.fetch_token(authorization_response=authorization_response)
