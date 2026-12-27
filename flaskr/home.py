@@ -1,10 +1,15 @@
 from flask import (
-    Blueprint, flash, g, redirect, render_template, request, url_for
+    Blueprint, Flask, render_template, request, session, url_for
 )
 from pathlib import Path
 import json
-from werkzeug.exceptions import abort
+import google_auth_oauthlib
+from urllib.parse import urlparse
+from urllib.parse import parse_qs
 from .getLiked import calculate_liked_videos, get_authenticated_service
+SCOPES = ["https://www.googleapis.com/auth/youtube.readonly"]
+CLIENT_SECRETS_FILE = Path(__file__).with_name('YouLikedReading_Credentials.json')
+app = Flask(__name__)
 
 bp = Blueprint('home', __name__)
 bookData = []
@@ -16,12 +21,55 @@ listLen = len(bookData)
 
 @bp.route('/', methods=['POST'])
 def handle_post():
-    # result is a list of strings, but it's undefined if you try to read it as result[#]. 
-    # Just read it as "for s in result."
-    result = calculate_liked_videos(get_authenticated_service())
+    res = get_authenticated_service()
+    print("res[0]:", res[0])
+    print("res[1]:", res[1])
+    # session['state'] = res[1]
+    session['code_verifier'] = res[2]
+    return res[0]
+
+@bp.route('/callback/')
+def callback():
+    # session['code_verifier'] is changing between handle_post() and callback()
+    if 'code_verifier' in session:
+        print("session['code_verifier'] exists.")
+    else:
+        print("Key 'code_verifier' does not exist")
+    code_verifier = session.get('code_verifier')
+    print("code_verifier in callback: ", code_verifier)
+    
+    # BEGIN Get same state from request.url
+    authorization_response = request.url
+    url = authorization_response
+    parsed_url = urlparse(url)
+    captured_value = parse_qs(parsed_url.query)['state'][0]
+
+    # Just use this since storing state in session doesn't work
+    print("captured_value:", captured_value)
+    # END get same state from request.url
+    
+    flow = google_auth_oauthlib.flow.Flow.from_client_secrets_file(
+        CLIENT_SECRETS_FILE,
+        scopes=SCOPES,
+        state=captured_value,
+        code_verifier=session.get('code_verifier'))
+    flow.redirect_uri = url_for('home.callback', _external=True)
+    # print("session['code_verifier'] from callback():", session['code_verifier'])
+
+    print("authorization_response in callback: ", authorization_response)
+    flow.fetch_token(authorization_response=authorization_response)
+
+    # Store the credentials in browser session storage, but for security: client_id, client_secret,
+    # and token_uri are instead stored only on the backend server.
+    credentials = flow.credentials
+    session['credentials'] = {
+        'token': credentials.token,
+        'refresh_token': credentials.refresh_token,
+        'granted_scopes': credentials.granted_scopes}
+    
+    result = calculate_liked_videos(credentials)
     return render_template('result.html', result = result, books = bookData, listLen = listLen)
 
 @bp.route('/', methods=['GET'])
 def handle_get():
-    data = "How much could you have read in the amount of time you spent watching your last 5 liked videos?"
-    return render_template('base.html', data = data, books = bookData, listLen = listLen)
+    return render_template('base.html', books = bookData, listLen = listLen)
