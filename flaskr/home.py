@@ -77,7 +77,7 @@ def callback():
     result = calculate_liked_videos(credentials)
     session["calculation"] = result
     session.modified = True
-    return redirect('home.handle_post')
+    return redirect(url_for('home.handle_post'))
 
 
 
