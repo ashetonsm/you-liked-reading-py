@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 from flask import redirect, session
 import google_auth_oauthlib
-import googleapiclient
+from googleapiclient.discovery import build
 from isodate import parse_duration
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.readonly"]
@@ -33,17 +33,25 @@ def get_authenticated_service():
         login_hint='hint@example.com',
         # Optional, set prompt to 'consent' will prompt the user for consent
         prompt='consent')
+    session['state'] = state
+    session['code_verifier'] = flow.code_verifier
+    session.modified = True
     print("session['code_verifier'] from get_authenticated_service():", session['code_verifier'])
-
-    return redirect(authorization_url), state, flow.code_verifier
+    return redirect(authorization_url), session['state'], session['code_verifier']
 
 def calculate_liked_videos(creds):
     wordTotal = 0
     watchMinutes = 0
-    request = googleapiclient.discovery.build(
+    youtube = build(
             API_SERVIVE_NAME, API_VERSION, credentials=creds)
+    print("youtube:", youtube)
+    request = youtube.videos().list(
+        part="id,snippet,contentDetails",
+        myRating="like"
+    )
     response = request.execute()
-    allVideos = response['items']
+    allVideos = response.get('items')
+    # print("allVideos:", allVideos)
 
     # Set initial watchTime to 0 seconds
     watchTime = 0
