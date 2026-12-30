@@ -2,8 +2,6 @@ from flask import Blueprint, Flask, redirect, render_template, request, session,
 from pathlib import Path
 import json
 import google_auth_oauthlib
-from urllib.parse import urlparse
-from urllib.parse import parse_qs
 from .getLiked import calculate_liked_videos, get_authenticated_service
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.readonly"]

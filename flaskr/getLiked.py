@@ -1,4 +1,3 @@
-import os
 from pathlib import Path
 from flask import redirect, session
 import google_auth_oauthlib
