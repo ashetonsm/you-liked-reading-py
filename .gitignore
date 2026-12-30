@@ -27,6 +27,7 @@ share/python-wheels/
 MANIFEST
 Scripts/
 Include/
+flask_session/
 
 # PyInstaller
 #   Usually these files are written by a python script from a template
@@ -228,3 +229,4 @@ __marimo__/
 .streamlit/secrets.toml
 YouLikedReading_Credentials.json
 testVideoList.py
+.vscode/settings.json

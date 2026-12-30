@@ -1,46 +1,54 @@
 import os
 from pathlib import Path
-import google_auth_oauthlib.flow
-import googleapiclient.discovery
+from flask import redirect, session
+import google_auth_oauthlib
 from googleapiclient.discovery import build
-import googleapiclient.errors
-from google_auth_oauthlib.flow import InstalledAppFlow
-from .testVideoList import testVideos
 from isodate import parse_duration
-import datetime as dt
 
-scopes = ["https://www.googleapis.com/auth/youtube.readonly"]
+SCOPES = ["https://www.googleapis.com/auth/youtube.readonly"]
+API_SERVIVE_NAME = "youtube"
+API_VERSION = "v3"
+CLIENT_SECRETS_FILE = Path(__file__).with_name('YouLikedReading_Credentials.json')
 
 def get_authenticated_service():
-    # Disable OAuthlib's HTTPS verification when running locally.
-    # *DO NOT* leave this option enabled in production.
-    os.environ["OAUTHLIB_INSECURE_TRANSPORT"] = "1"
+    # Get credentials and create an API client. This is a web app and you can't use InstalledAppFlow.
+    # Do not change this import.
+    flow = google_auth_oauthlib.flow.Flow.from_client_secrets_file(
+        CLIENT_SECRETS_FILE,
+        SCOPES,
+        autogenerate_code_verifier=True)
+    
+    flow.redirect_uri = 'https://localhost:5000/callback/'
 
-    api_service_name = "youtube"
-    api_version = "v3"
-    p = Path(__file__).with_name('YouLikedReading_Credentials.json')
-    client_secrets_file = p
-    import datetime
-    # Get credentials and create an API client
-    flow = InstalledAppFlow.from_client_secrets_file(
-        client_secrets_file,
-        scopes)
-    credentials = flow.run_local_server()
-    youtube = googleapiclient.discovery.build(
-        api_service_name, api_version, credentials=credentials)
-    return youtube
+    # Generate URL for request to Google's OAuth 2.0 server.
+    # Use kwargs to set optional request parameters.
+    authorization_url, state = flow.authorization_url(
+        # Recommended, enable offline access so that you can refresh an access token without
+        # re-prompting the user for permission. Recommended for web server apps.
+        access_type='offline',
+        # Optional, enable incremental authorization. Recommended as a best practice.
+        include_granted_scopes='true',
+        # Optional, if your application knows which user is trying to authenticate, it can use this
+        # parameter to provide a hint to the Google Authentication Server.
+        login_hint='hint@example.com',
+        # Optional, set prompt to 'consent' will prompt the user for consent
+        prompt='consent')
+    session['state'] = state
+    session['code_verifier'] = flow.code_verifier
+    session.modified = True
+    return redirect(authorization_url), session['state'], session['code_verifier']
 
-def calculate_liked_videos(youtube):
-
+def calculate_liked_videos(creds):
+    wordTotal = 0
+    watchMinutes = 0
+    youtube = build(
+            API_SERVIVE_NAME, API_VERSION, credentials=creds)
     request = youtube.videos().list(
         part="id,snippet,contentDetails",
         myRating="like"
     )
     response = request.execute()
-    allVideos = response['items']
-
-    # For testing
-    # allVideos = testVideos
+    allVideos = response.get('items')
 
     # Set initial watchTime to 0 seconds
     watchTime = 0
@@ -52,14 +60,6 @@ def calculate_liked_videos(youtube):
     print('Total watch time in minutes: ', watchMinutes)
 
     wordTotal = 249 * watchMinutes
-
-    # I want to format the time to be more easily readable as days, hours, and minutes.
-    hms = dt.timedelta(seconds=watchTime)
-    
-    # print('watch hours: ', hms.hours)
-    # print('watch minutes: ', hms.minutes)
-    # print('watch seconds: ', hms.seconds)
-
 
     return [wordTotal, watchMinutes]
 
