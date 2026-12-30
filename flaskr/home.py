@@ -20,41 +20,15 @@ listLen = len(bookData)
 
 
 @bp.route("/", methods=["POST"])
-def handle_post():
-    if "calculation" in session:
-        print("session['calculation'] in handle_post: ", session.get("calculation"))
-
-        return render_template(
-            "result.html", result=session.get('calculation'), books=bookData, listLen=listLen
-        )
+def handle_login():
     res = get_authenticated_service()
-    print("res[0]:", res[0])
-    print("res[1]:", res[1])
-    print("res[2] in handle_post: ", res[2])
-    print("session['code_verifier'] in handle_post: ", session.get("code_verifier"))
+    session.modified = True
     return res[0]
 
 
 @bp.route("/callback/")
 def callback():
-    # session['code_verifier'] is changing between handle_post() and callback()
-    if "code_verifier" in session:
-        print("session['code_verifier'] exists.")
-        print("session['code_verifier'] in callback: ", session.get("code_verifier"))
-    else:
-        print("Key 'code_verifier' does not exist")
-
-    # BEGIN Get same state from request.url
     authorization_response = request.url
-    # url = authorization_response
-    # parsed_url = urlparse(url)
-    # captured_value = parse_qs(parsed_url.query)["state"][0]
-
-    # Just use this since storing state in session doesn't work
-    # JK this can probably be replaced now that session works.
-    # print("captured_value:", captured_value)
-    # END get same state from request.url
-
     flow = google_auth_oauthlib.flow.Flow.from_client_secrets_file(
         CLIENT_SECRETS_FILE,
         scopes=SCOPES,
@@ -62,7 +36,6 @@ def callback():
         code_verifier=session.get("code_verifier"),
     )
     flow.redirect_uri = url_for("home.callback", _external=True)
-    print("session['code_verifier'] from callback():", session.get("code_verifier"))
 
     flow.fetch_token(authorization_response=authorization_response)
 
@@ -77,10 +50,14 @@ def callback():
     result = calculate_liked_videos(credentials)
     session["calculation"] = result
     session.modified = True
-    return redirect(url_for('home.handle_post'))
+    return redirect(url_for('home.handle_login'))
 
 
 
 @bp.route("/", methods=["GET"])
 def handle_get():
+    if "calculation" in session:
+        return render_template(
+            "result.html", result=session.get('calculation'), books=bookData, listLen=listLen
+        )
     return render_template("base.html", books=bookData, listLen=listLen)
