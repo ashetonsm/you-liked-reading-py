@@ -19,7 +19,7 @@ def create_app(test_config=None):
     # Posted by Jeremie Houet
     # Retrieved 2026-12-27, License - CC BY-SA 4.0
 
-    app.config.update(SESSION_COOKIE_SAMESITE="None", SESSION_COOKIE_SECURE=True)
+    app.config.update(SESSION_COOKIE_SAMESITE="None", SESSION_COOKIE_SECURE='Lax')
 
     if test_config is None:
         # load the instance config, if it exists, when not testing
