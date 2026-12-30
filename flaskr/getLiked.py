@@ -36,7 +36,6 @@ def get_authenticated_service():
     session['state'] = state
     session['code_verifier'] = flow.code_verifier
     session.modified = True
-    print("session['code_verifier'] from get_authenticated_service():", session['code_verifier'])
     return redirect(authorization_url), session['state'], session['code_verifier']
 
 def calculate_liked_videos(creds):
@@ -44,14 +43,12 @@ def calculate_liked_videos(creds):
     watchMinutes = 0
     youtube = build(
             API_SERVIVE_NAME, API_VERSION, credentials=creds)
-    print("youtube:", youtube)
     request = youtube.videos().list(
         part="id,snippet,contentDetails",
         myRating="like"
     )
     response = request.execute()
     allVideos = response.get('items')
-    # print("allVideos:", allVideos)
 
     # Set initial watchTime to 0 seconds
     watchTime = 0
