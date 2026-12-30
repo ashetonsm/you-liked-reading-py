@@ -10,8 +10,8 @@ Currently, you can only compare to a static list of popular books.
 Anyway, go read a book or something while I style this.
 
 ### To do:
-- [ ] Store YouTube auth token so it doesn't ask each time the request is repeated
-- [ ] Styling
+- [x] Store YouTube auth token so it doesn't ask each time the request is repeated
+- [x] Styling
 - [ ] Tests
 
 Credit: 
