@@ -51,10 +51,10 @@
 
 {% block login %}
 <div class="text-center p-2">
-  <form method="POST" action="{{ url_for('app.handle_login') }}">
+  <form method="POST" action="{{ url_for('home.handle_login') }}">
     <button type="submit" class="btn-solid theme-primary m-2">Calculate Again</button>
   </form>
-  <form method="GET" action="{{ url_for('app.handle_get') }}">
+  <form method="GET" action="{{ url_for('home.handle_get') }}">
     <button type="submit" class="btn-solid theme-primary m-2">Home</button>
   </form>
 </div>

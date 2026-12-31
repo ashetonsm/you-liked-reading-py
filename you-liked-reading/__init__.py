@@ -31,7 +31,7 @@ def create_app(test_config=None):
     # ensure the instance folder exists
     os.makedirs(app.instance_path, exist_ok=True)
 
-    from . import home
-    app.register_blueprint(app.bp)
+    from . import app as home
+    app.register_blueprint(home.bp)
 
     return app
