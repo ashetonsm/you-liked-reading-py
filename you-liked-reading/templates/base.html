@@ -95,7 +95,7 @@
           {% endblock %}
 
           {% block login %}
-          <form method="POST" action="{{ url_for('home.handle_login') }}">
+          <form method="POST" action="{{ url_for('app.handle_login') }}">
             <button type="submit" class="btn-solid theme-primary m-2">Log in with your YouTube account</button>
           </form>
           {% endblock %}

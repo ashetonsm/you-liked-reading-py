@@ -62,5 +62,3 @@ def calculate_liked_videos(creds):
 
     return [wordTotal, watchMinutes]
 
-if __name__ == "__main__":
-    main()

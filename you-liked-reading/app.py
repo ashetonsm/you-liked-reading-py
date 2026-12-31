@@ -33,7 +33,7 @@ def callback():
         state=session.get("state"),
         code_verifier=session.get("code_verifier"),
     )
-    flow.redirect_uri = url_for("home.callback", _external=True)
+    flow.redirect_uri = url_for("app.callback", _external=True)
 
     flow.fetch_token(authorization_response=authorization_response)
 
@@ -48,7 +48,7 @@ def callback():
     result = calculate_liked_videos(credentials)
     session["calculation"] = result
     session.modified = True
-    return redirect(url_for('home.handle_login'))
+    return redirect(url_for('app.handle_login'))
 
 
 
