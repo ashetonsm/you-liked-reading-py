@@ -1,14 +1,16 @@
-from flask import Blueprint, Flask, redirect, render_template, request, session, url_for
+from flask import Flask, redirect, render_template, request, session, url_for, app
 from pathlib import Path
 import json
 import google_auth_oauthlib
+from .__init__ import create_app
 from .getLiked import calculate_liked_videos, get_authenticated_service
+# from flask_cors import CORS
+# from flask_session import Session
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.readonly"]
 CLIENT_SECRETS_FILE = Path(__file__).with_name("YouLikedReading_Credentials.json")
-app = Flask(__name__)
+app = create_app()
 
-bp = Blueprint("home", __name__)
 bookData = []
 p = Path(__file__).with_name("books.json")
 with open(p, "r") as file:
@@ -17,14 +19,14 @@ with open(p, "r") as file:
 listLen = len(bookData)
 
 
-@bp.route("/", methods=["POST"])
+@app.route("/", methods=["POST"])
 def handle_login():
     res = get_authenticated_service()
     session.modified = True
     return res[0]
 
 
-@bp.route("/callback/")
+@app.route("/callback/")
 def callback():
     authorization_response = request.url
     flow = google_auth_oauthlib.flow.Flow.from_client_secrets_file(
@@ -33,7 +35,7 @@ def callback():
         state=session.get("state"),
         code_verifier=session.get("code_verifier"),
     )
-    flow.redirect_uri = url_for("home.callback", _external=True)
+    flow.redirect_uri = url_for("callback", _external=True)
 
     flow.fetch_token(authorization_response=authorization_response)
 
@@ -48,14 +50,16 @@ def callback():
     result = calculate_liked_videos(credentials)
     session["calculation"] = result
     session.modified = True
-    return redirect(url_for('home.handle_login'))
+    return redirect(url_for("handle_login"))
 
 
-
-@bp.route("/", methods=["GET"])
+@app.route("/", methods=["GET"])
 def handle_get():
     if "calculation" in session:
         return render_template(
-            "result.html", result=session.get('calculation'), books=bookData, listLen=listLen
+            "result.html",
+            result=session.get("calculation"),
+            books=bookData,
+            listLen=listLen,
         )
     return render_template("base.html", books=bookData, listLen=listLen)

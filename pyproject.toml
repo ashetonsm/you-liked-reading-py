@@ -1,30 +1,6 @@
 [project]
-name = "flaskr"
-version = "1.0.0"
-description = "A Flask and YouTube Data API project that calculates reading time from time wasted on YouTube."
-readme = "README.md"
-authors = [
-  {name = "Asheton Mayfield", email = "ashetonsm@gmail.com"}
-]
-maintainers = [
-  {name = "Asheton Mayfield", email = "ashetonsm@gmail.com"}
-]
-
-[tool.vercel]
-entrypoint = "flaskr:app"
-
-dependencies = [
-    "flask",
-]
-
-[build-system]
-requires = ["flit_core >=3.11,<5"]
-build-backend = "flit_core.buildapi"
-
-requires-python = ">= 3.14"
-
-[project.scripts]
-run-module = "app:handle_get"
-
-[project.urls]
-HomePage = "https://example.com"
+name = "app"
+version = "0.1.0"
+requires-python = "~=3.14.0"
+dependencies = []
+classifiers = [ "Private :: Do Not Upload" ]
