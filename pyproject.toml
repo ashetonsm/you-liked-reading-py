@@ -1,5 +1,5 @@
 [project]
-name = "ylr"
+name = "flaskr"
 version = "1.0.0"
 description = "A Flask and YouTube Data API project that calculates reading time from time wasted on YouTube."
 readme = "README.md"
@@ -11,7 +11,7 @@ maintainers = [
 ]
 
 [tool.vercel]
-entrypoint = "backend.server:app"
+entrypoint = "flaskr:app"
 
 dependencies = [
     "flask",

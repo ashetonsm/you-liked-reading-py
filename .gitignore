@@ -230,3 +230,4 @@ __marimo__/
 YouLikedReading_Credentials.json
 testVideoList.py
 .vscode/settings.json
+.vercel
