@@ -2,10 +2,8 @@ from flask import Flask, redirect, render_template, request, session, url_for, a
 from pathlib import Path
 import json
 import google_auth_oauthlib
-from .__init__ import create_app
-from .getLiked import calculate_liked_videos, get_authenticated_service
-# from flask_cors import CORS
-# from flask_session import Session
+from __init__ import create_app
+from getLiked import calculate_liked_videos, get_authenticated_service
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.readonly"]
 CLIENT_SECRETS_FILE = Path(__file__).with_name("YouLikedReading_Credentials.json")
@@ -63,3 +61,7 @@ def handle_get():
             listLen=listLen,
         )
     return render_template("base.html", books=bookData, listLen=listLen)
+
+
+if __name__ == "__main__":
+    app.run(ssl_context=("cert.pem", "key.pem"))
