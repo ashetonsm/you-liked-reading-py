@@ -1,13 +1,12 @@
-from flask import Flask, redirect, render_template, request, session, url_for, app
+from flask import redirect, render_template, request, session, url_for
 from pathlib import Path
 import json
 import google_auth_oauthlib
-from __init__ import create_app
+from __init__ import app
 from getLiked import calculate_liked_videos, get_authenticated_service
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.readonly"]
 CLIENT_SECRETS_FILE = Path(__file__).with_name("YouLikedReading_Credentials.json")
-app = create_app()
 
 bookData = []
 p = Path(__file__).with_name("books.json")
